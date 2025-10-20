@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/* 🎨 Variables globales de estilo */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-vino: #7A0F3E;
+  --color-vino-claro: #A24A6D;
+  --color-texto: #1E1E1E;
+  --color-fondo: #F6F7FB;
+  --color-blanco: #FFFFFF;
+
+  --font-sans: "Poppins", "Inter", "Montserrat", sans-serif;
+  --font-heading: "Poppins", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* 🌙 Modo oscuro (opcional) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-vino: #7A0F3E;
+    --color-vino-claro: #D46A91;
+    --color-texto: #EAEAEA;
+    --color-fondo: #0F0F0F;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 🧭 Tema para Tailwind */
+@theme inline {
+  --color-vino: var(--color-vino);
+  --color-vino-claro: var(--color-vino-claro);
+  --color-fondo: var(--color-fondo);
+  --color-texto: var(--color-texto);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
 }
+
+/* 🧩 Estilos base */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+h1{
+  font-family: var(--font-heading);
+}
+/* 🎯 Utilidades personalizadas */
+.text-vino {
+  color: var(--color-vino);
+}
+
+.bg-vino {
+  background-color: var(--color-vino);
+  color: #fff;
+}
+
